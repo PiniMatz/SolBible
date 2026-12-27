@@ -1,0 +1,2057 @@
+﻿<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>המפתח לבוחן – סול (כיתה ז׳4) | מפתח לרוח</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f5ef;
+      --bg-soft: #f1ece2;
+      --card: #ffffff;
+      --ink: #1e293b;
+      --muted: #5b667a;
+      --line: #e4ddd0;
+      --gold: #d97706;
+      --gold-soft: #fef3c7;
+      --gold-bright: #f59e0b;
+      --indigo: #334155;
+      --indigo-deep: #1e293b;
+      --teal: #0f766e;
+      --teal-soft: #ccfbf1;
+      --rose: #be123c;
+      --rose-soft: #ffe4e6;
+      --plum: #6d28d9;
+      --plum-soft: #ede9fe;
+      --blue: #1d4ed8;
+      --blue-soft: #dbeafe;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --bad: #b91c1c;
+      --bad-soft: #fee2e2;
+      --shadow: 0 6px 24px rgba(30, 41, 59, 0.07);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --header-h: 64px;
+      --bottom-h: 68px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Heebo', 'Segoe UI', Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .bible-quote {
+      font-family: 'Frank Ruhl Libre', 'David', Georgia, serif;
+      font-size: 1.06em;
+      line-height: 1.65;
+    }
+
+    /* Top Header (Desktop) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--header-h);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 18px;
+      flex-wrap: nowrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--indigo-deep), var(--plum));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      box-shadow: 0 4px 12px rgba(109, 40, 217, 0.25);
+    }
+    .brand-title { font-weight: 800; font-size: 16px; line-height: 1.15; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .desktop-nav::-webkit-scrollbar { display: none; }
+    .nav-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 9px 13px;
+      border-radius: 11px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-btn:hover { background: var(--bg-soft); color: var(--ink); }
+    .nav-btn.active {
+      background: var(--indigo-deep);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(30, 41, 59, 0.18);
+    }
+
+    .hud {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .pill-stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .pill-stat.stars { background: var(--gold-soft); border-color: #fde68a; color: #92400e; }
+    .pill-stat.streak { background: var(--rose-soft); border-color: #fecdd3; color: #9f1239; }
+    .icon-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 6px 9px;
+      font-size: 13px;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .icon-btn:hover { color: var(--ink); background: var(--bg-soft); }
+
+    /* Bottom Nav (Mobile) */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--line);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+      box-shadow: 0 -4px 18px rgba(30, 41, 59, 0.08);
+    }
+    .mnav-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 2px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      min-height: 50px;
+      justify-content: center;
+    }
+    .mnav-btn .ico { font-size: 19px; line-height: 1; }
+    .mnav-btn.active { color: var(--indigo-deep); background: var(--bg-soft); font-weight: 800; }
+
+    /* Layout Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 42px;
+    }
+    .view { display: none; animation: fadeIn 0.24s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #1e293b 0%, #312e81 60%, #4c1d95 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: '✦';
+      position: absolute;
+      left: 24px;
+      top: 14px;
+      font-size: 72px;
+      opacity: 0.08;
+      pointer-events: none;
+    }
+    .hero h1 { margin: 0 0 6px; font-size: 24px; font-weight: 800; }
+    .hero p { margin: 0; color: rgba(255,255,255,0.88); font-size: 15px; line-height: 1.5; max-width: 720px; }
+    .medals-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .medal-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.78);
+      transition: all 0.2s ease;
+    }
+    .medal-chip.earned {
+      background: #fef3c7;
+      border-color: #fbbf24;
+      color: #92400e;
+      box-shadow: 0 2px 10px rgba(251, 191, 36, 0.35);
+    }
+
+    /* Cards & Subtabs */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .card h2 { margin: 0 0 6px; font-size: 20px; font-weight: 800; }
+    .card h3 { margin: 0 0 8px; font-size: 17px; font-weight: 700; }
+    .muted { color: var(--muted); }
+    .small { font-size: 13px; }
+
+    .subtabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+    .subtabs::-webkit-scrollbar { display: none; }
+    .subtab {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .subtab:hover { background: var(--bg-soft); }
+    .subtab.active {
+      background: var(--plum);
+      border-color: var(--plum);
+      color: #fff;
+    }
+    .subtab .done-dot {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      line-height: 18px;
+      text-align: center;
+      border-radius: 50%;
+      background: var(--ok-soft);
+      color: var(--ok);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    /* Animated Explainer Player */
+    .player-shell {
+      background: #0f172a;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid #334155;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.22);
+    }
+    .player-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 230px;
+      max-height: 410px;
+      background: radial-gradient(circle at 50% 20%, #1e293b 0%, #0f172a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .player-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+      z-index: 3;
+    }
+    .player-scene-num {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      z-index: 3;
+    }
+    .player-stage svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .subtitle-bar {
+      background: #020617;
+      border-top: 1px solid #1e293b;
+      padding: 14px 18px;
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 4px;
+    }
+    .subtitle-title {
+      color: #fbbf24;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+    .subtitle-text {
+      color: #f8fafc;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.45;
+      max-width: 780px;
+    }
+    .player-controls {
+      background: #1e293b;
+      padding: 10px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .timeline-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .progress-track {
+      flex: 1;
+      height: 7px;
+      background: #334155;
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+      border-radius: 999px;
+      transition: width 0.12s linear;
+    }
+    .scene-dots {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .scene-dot {
+      border: 0;
+      background: #334155;
+      color: #cbd5e1;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .scene-dot.active { background: #f59e0b; color: #0f172a; }
+    .scene-dot.done { background: #0f766e; color: #fff; }
+    .ctrl-buttons {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ctrl-btn {
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+    }
+    .ctrl-btn.primary {
+      background: #f59e0b;
+      border-color: #f59e0b;
+      color: #0f172a;
+      min-width: 112px;
+      justify-content: center;
+    }
+    .ctrl-btn:hover { filter: brightness(1.08); }
+    .player-key-note {
+      margin-top: 12px;
+      background: var(--gold-soft);
+      border: 1px solid #fde68a;
+      color: #78350f;
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* SVG Keyframe Animations */
+    .anim-float { animation: floatY 3s ease-in-out infinite; }
+    .anim-float-slow { animation: floatY 4.2s ease-in-out infinite; }
+    .anim-pulse { animation: pulseScale 2.1s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .anim-pop { animation: popIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; transform-box: fill-box; transform-origin: center; }
+    .anim-slide-r { animation: slideInR 0.7s ease both; }
+    .anim-slide-l { animation: slideInL 0.7s ease both; }
+    .anim-spin-slow { animation: spinSlow 14s linear infinite; transform-box: fill-box; transform-origin: center; }
+    .anim-dash { stroke-dasharray: 8 6; animation: dashMove 1.4s linear infinite; }
+    .anim-shake { animation: gentleShake 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .anim-glow { animation: softGlow 2.4s ease-in-out infinite; }
+    .d1 { animation-delay: 0.15s; }
+    .d2 { animation-delay: 0.35s; }
+    .d3 { animation-delay: 0.55s; }
+    .d4 { animation-delay: 0.75s; }
+    .paused .anim-float,
+    .paused .anim-float-slow,
+    .paused .anim-pulse,
+    .paused .anim-spin-slow,
+    .paused .anim-dash,
+    .paused .anim-shake,
+    .paused .anim-glow { animation-play-state: paused !important; }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes pulseScale {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.75); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes slideInR {
+      0% { opacity: 0; transform: translateX(30px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slideInL {
+      0% { opacity: 0; transform: translateX(-30px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes dashMove {
+      to { stroke-dashoffset: -28; }
+    }
+    @keyframes gentleShake {
+      0%, 82%, 100% { transform: rotate(0deg); }
+      86% { transform: rotate(-4deg); }
+      92% { transform: rotate(4deg); }
+      96% { transform: rotate(-2deg); }
+    }
+    @keyframes softGlow {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.9; }
+    }
+
+    /* Exam Traps Callout */
+    .traps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .trap-box {
+      background: var(--rose-soft);
+      border: 1px solid #fecdd3;
+      border-right: 4px solid var(--rose);
+      border-radius: 14px;
+      padding: 13px 14px;
+    }
+    .trap-box > strong { color: #9f1239; display: block; margin-bottom: 4px; font-size: 14px; }
+    .trap-box p { margin: 0; font-size: 13.5px; line-height: 1.48; color: #4c0519; }
+
+    /* Flashcards */
+    .fc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .flashcard {
+      perspective: 900px;
+      height: 162px;
+      cursor: pointer;
+    }
+    .fc-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flashcard.flipped .fc-inner { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(30,41,59,0.06);
+    }
+    .fc-front {
+      background: linear-gradient(145deg, #fff, #f5f3ff);
+      border-color: #ddd6fe;
+    }
+    .fc-front .word { font-size: 20px; font-weight: 800; color: var(--plum); margin-bottom: 6px; }
+    .fc-front .hint { font-size: 12px; color: var(--muted); }
+    .fc-back {
+      background: linear-gradient(145deg, #1e293b, #312e81);
+      color: #fff;
+      transform: rotateY(180deg);
+    }
+    .fc-back .def { font-size: 14.5px; font-weight: 600; line-height: 1.45; }
+    .fc-back .ctx { font-size: 12px; color: #fde68a; margin-top: 8px; }
+    .fc-check {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: var(--ok-soft);
+      color: var(--ok);
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      display: none;
+    }
+    .flashcard.known .fc-check { display: inline-block; }
+    .flashcard.known .fc-front { border-color: #86efac; background: #f0fdf4; }
+
+    /* Cheat-sheet table */
+    .table-wrap { overflow-x: auto; }
+    table.study-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+    }
+    table.study-table th, table.study-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: right;
+      vertical-align: top;
+      line-height: 1.45;
+    }
+    table.study-table th {
+      background: var(--bg-soft);
+      font-weight: 800;
+      color: var(--indigo-deep);
+    }
+    .blur-cell {
+      transition: filter 0.2s ease;
+      cursor: pointer;
+    }
+    .blurred .blur-cell {
+      filter: blur(6px);
+      user-select: none;
+    }
+    .blurred .blur-cell.peek { filter: none; }
+
+    /* Match-Up Game */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .match-col { display: flex; flex-direction: column; gap: 9px; }
+    .match-item {
+      border: 2px solid var(--line);
+      background: #fff;
+      border-radius: 13px;
+      padding: 12px 13px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      text-align: right;
+      cursor: pointer;
+      min-height: 52px;
+      line-height: 1.38;
+      transition: all 0.16s ease;
+    }
+    .match-item:hover { border-color: var(--plum); background: #faf5ff; }
+    .match-item.selected { border-color: var(--plum); background: var(--plum-soft); transform: scale(1.01); }
+    .match-item.matched { border-color: #86efac; background: var(--ok-soft); color: #166534; cursor: default; opacity: 0.85; }
+    .match-item.wrong { border-color: var(--bad); background: var(--bad-soft); animation: wobble 0.35s; }
+    @keyframes wobble {
+      0%,100% { transform: translateX(0); }
+      25% { transform: translateX(5px); }
+      75% { transform: translateX(-5px); }
+    }
+
+    /* Split Pane for Reading / Chapter 8 */
+    .split-pane {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .sticky-pane {
+      position: sticky;
+      top: calc(var(--header-h) + 14px);
+    }
+
+    /* Question Cards & Buttons */
+    .q-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .q-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+    .q-tag.power { background: var(--rose-soft); color: var(--rose); }
+    .q-tag.influence { background: var(--teal-soft); color: var(--teal); }
+    .q-tag.traits { background: var(--plum-soft); color: var(--plum); }
+    .q-tag.vocab { background: var(--gold-soft); color: #92400e; }
+    .q-prompt { font-size: 16px; font-weight: 700; line-height: 1.5; margin: 0 0 12px; }
+    .opts { display: flex; flex-direction: column; gap: 8px; }
+    .opt-btn {
+      width: 100%;
+      min-height: 46px;
+      border: 1.5px solid var(--line);
+      background: #fcfbfa;
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      text-align: right;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      line-height: 1.4;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--indigo); background: var(--bg-soft); }
+    .opt-btn.correct { border-color: var(--ok); background: var(--ok-soft); color: #14532d; }
+    .opt-btn.wrong { border-color: var(--bad); background: var(--bad-soft); color: #7f1d1d; }
+    .feedback {
+      margin-top: 10px;
+      padding: 11px 13px;
+      border-radius: 11px;
+      font-size: 14px;
+      line-height: 1.5;
+      display: none;
+    }
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--ok-soft); color: #14532d; border: 1px solid #86efac; }
+    .feedback.bad { background: var(--bad-soft); color: #7f1d1d; border: 1px solid #fca5a5; }
+
+    .btn {
+      border: 0;
+      background: var(--indigo-deep);
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 11px;
+      cursor: pointer;
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+    .btn:hover { filter: brightness(1.08); }
+    .btn.secondary { background: var(--bg-soft); color: var(--ink); border: 1px solid var(--line); }
+    .btn.gold { background: var(--gold); color: #fff; }
+    .btn.teal { background: var(--teal); color: #fff; }
+    .btn.plum { background: var(--plum); color: #fff; }
+    .btn.sm { padding: 7px 12px; font-size: 13px; min-height: 36px; }
+
+    select, input[type="text"], textarea {
+      font-family: inherit;
+      font-size: 16px;
+      color: var(--ink);
+      background: #fff;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 11px;
+      max-width: 100%;
+    }
+    textarea { width: 100%; min-height: 82px; resize: vertical; line-height: 1.5; }
+    select { cursor: pointer; }
+
+    /* Chips */
+    .chip-pool { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+    .pick-chip {
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 9px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      min-height: 40px;
+      transition: all 0.15s ease;
+    }
+    .pick-chip.selected { background: var(--teal-soft); border-color: var(--teal); color: #115e59; }
+    .pick-chip.wrong { background: var(--bad-soft); border-color: var(--bad); color: #7f1d1d; }
+
+    /* Saul Traits Grid */
+    .traits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .trait-card {
+      border: 2px solid var(--line);
+      background: #fff;
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: all 0.18s ease;
+    }
+    .trait-card.pinned {
+      border-color: var(--gold-bright);
+      background: #fffbeb;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.16);
+    }
+    .trait-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .trait-title { font-size: 17px; font-weight: 800; color: var(--indigo-deep); }
+    .pin-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .trait-card.pinned .pin-btn {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #fff;
+    }
+    .pros-cons {
+      background: var(--bg-soft);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    /* Classifier Controls */
+    .two-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .pi-choice {
+      border: 2px solid var(--line);
+      background: #fff;
+      border-radius: 13px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      min-height: 48px;
+      transition: all 0.15s ease;
+    }
+    .pi-choice.power.active { border-color: var(--rose); background: var(--rose-soft); color: #9f1239; }
+    .pi-choice.influence.active { border-color: var(--teal); background: var(--teal-soft); color: #115e59; }
+    .src-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .src-pill {
+      border: 1.5px solid var(--line);
+      background: #fff;
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 38px;
+    }
+    .src-pill.active { background: var(--indigo-deep); border-color: var(--indigo-deep); color: #fff; }
+
+    /* Model answer reveal */
+    .model-box {
+      margin-top: 10px;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-right: 4px solid #0284c7;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      line-height: 1.55;
+      display: none;
+    }
+    .model-box.show { display: block; }
+
+    /* Arcade Progress */
+    .arcade-progress {
+      height: 10px;
+      background: var(--bg-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .arcade-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--plum), var(--gold-bright));
+      transition: width 0.25s ease;
+    }
+
+    /* Floating Star Pop */
+    .star-pop {
+      position: fixed;
+      z-index: 99;
+      pointer-events: none;
+      font-size: 20px;
+      font-weight: 800;
+      color: #d97706;
+      text-shadow: 0 2px 10px rgba(245, 158, 11, 0.45);
+      animation: floatPop 1.1s ease-out forwards;
+    }
+    @keyframes floatPop {
+      0% { opacity: 1; transform: translateY(0) scale(0.9); }
+      100% { opacity: 0; transform: translateY(-58px) scale(1.25); }
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .split-pane { grid-template-columns: 1fr; }
+      .sticky-pane { position: static; }
+    }
+    @media (max-width: 720px) {
+      .desktop-nav { display: none; }
+      .mobile-nav { display: grid; }
+      .container { padding: 14px 12px calc(var(--bottom-h) + 28px + env(safe-area-inset-bottom)); }
+      .brand-sub { display: none; }
+      .hero { padding: 18px 16px; }
+      .hero h1 { font-size: 20px; }
+      .card { padding: 15px; border-radius: 15px; }
+      .subtitle-text { font-size: 15px; }
+      .match-grid { grid-template-columns: 1fr; }
+      .icon-btn span.lbl { display: none; }
+      .pill-stat { font-size: 13px; padding: 5px 9px; }
+      .topbar { padding: 0 12px; gap: 6px; }
+      .player-stage { min-height: 205px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-badge">🔑</div>
+    <div>
+      <div class="brand-title">מפתח לבוחן — סול</div>
+      <div class="brand-sub">מפתח לרוח · כיתה ז׳4 · 30.12</div>
+    </div>
+  </div>
+
+  <nav class="desktop-nav" aria-label="ניווט ראשי">
+    <button class="nav-btn active" data-view="learn">🎬 למידה מונפשת</button>
+    <button class="nav-btn" data-view="vocab">📖 אוצר מילים</button>
+    <button class="nav-btn" data-view="ch8">⚖️ פרק ח׳ ושאול</button>
+    <button class="nav-btn" data-view="power">⚡ כוח והשפעה</button>
+    <button class="nav-btn" data-view="arcade">🎯 מיקס כוכבים</button>
+  </nav>
+
+  <div class="hud">
+    <span class="pill-stat stars" title="כוכבים">⭐ <span id="starCount">0</span></span>
+    <span class="pill-stat streak" title="רצף תשובות נכונות">🔥 <span id="streakCount">0</span></span>
+    <button class="icon-btn" id="resetBtn" title="איפוס התקדמות">↺ <span class="lbl">איפוס</span></button>
+  </div>
+</header>
+
+<main class="container">
+  <!-- HERO -->
+  <section class="hero">
+    <h1>היי סול! מוכנה לבוחן במפתח לרוח? 🌸</h1>
+    <p>הכל במקום אחד, בלי לחץ ובלי ציונים מתוך 100 — צופים בסרטונים המונפשים עם כתוביות בעברית, אוספים כוכבים, שומרים על רצף, ופותחים מדליות לקראת יום שלישי (30.12).</p>
+    <div class="medals-row" id="medalsRow"></div>
+  </section>
+
+  <!-- VIEW 1: ANIMATED LEARNING -->
+  <section class="view active" id="view-learn">
+    <div class="card">
+      <h2>🎬 למידה מונפשת עם כתוביות בעברית</h2>
+      <p class="muted small" style="margin:0 0 12px;">בחרי סרטון קצר ולחצי <strong>הפעל</strong> — כל סרטון מסביר את הנושא בצעד־אחר־צעד בלי קריינות ועם כתוביות ברורות. צפייה עד הסוף מזכה ב־<strong>+2 ⭐</strong>!</p>
+
+      <div class="subtabs" id="clipTabs"></div>
+
+      <div class="player-shell" id="playerShell">
+        <div style="position:relative;background:#020617;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;">
+          <video id="clipVideo" controls playsinline preload="metadata" style="width:100%;height:100%;display:block;background:#020617;"></video>
+        </div>
+        <div class="player-controls" style="flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="small" style="color:#cbd5e1;font-weight:700;" id="playerClipBadge"></span>
+            <span class="small" style="color:#94a3b8;" id="playerDuration"></span>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="small" style="color:#94a3b8;">מהירות:</span>
+            <button class="ctrl-btn speed-opt" data-rate="0.75" style="min-height:34px;padding:4px 10px;font-size:13px;">0.75×</button>
+            <button class="ctrl-btn primary speed-opt" data-rate="1" style="min-height:34px;padding:4px 10px;font-size:13px;min-width:auto;">1×</button>
+            <button class="ctrl-btn speed-opt" data-rate="1.25" style="min-height:34px;padding:4px 10px;font-size:13px;">1.25×</button>
+            <a class="ctrl-btn" id="downloadClipBtn" download style="min-height:34px;padding:4px 10px;font-size:13px;text-decoration:none;">⬇ הורדת MP4</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="player-key-note" id="playerKeyNote"></div>
+    </div>
+
+    <div class="card">
+      <h2>⚠️ מלכודות בוחן שמורות אוהבות לשאול</h2>
+      <p class="muted small" style="margin:0;">כדאי לקרוא את ארבעת הדגשים האלה רגע לפני הבוחן:</p>
+      <div class="traps-grid">
+        <div class="trap-box">
+          <strong>1. פרס/גמול חיצוני = כוח (לא השפעה!)</strong>
+          <p>"מי שיסיים ראשון יקבל פטור משיעורי בית" מניע מבחוץ, ולכן זה <strong>כוח</strong>. לעומת זאת, גם שכנוע שלא הצליח (כמו נאום "משפט המלך") עדיין נחשב <strong>השפעה</strong>!</p>
+        </div>
+        <div class="trap-box">
+          <strong>2. תפקיד השופט לא עובר בירושה</strong>
+          <p>שמואל מינה את בניו לשופטים בבאר שבע, אבל הם היטו משפט ולקחו שוחד. בנוסף, ה׳ אומר לשמואל: העם לא מאס בך אישית — <strong>הוא מאס במלכות ה׳</strong>.</p>
+        </div>
+        <div class="trap-box">
+          <strong>3. 5 מקורות רשמיים (כולל "ערכים"!)</strong>
+          <p>במחברת נכתבו 4 מקורות, אבל ברשימה הרשמית של המורה יש <strong>חמישה</strong>: יחסי אנוש, הזדהות, <strong>ערכים</strong>, סמכות מקצועית וסמכות פורמלית.</p>
+        </div>
+        <div class="trap-box">
+          <strong>4. שאול: 2 תכונות בלבד — אבל עם הסבר!</strong>
+          <p>בהודעת הבוחן כתוב שצריך לדעת <strong>שתי תכונות בלבד</strong>. כדאי גם לדעת להסביר איך תכונה אחת <strong>עוזרת</strong> או <strong>מקשה</strong> עליו בתפקיד המלך.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: VOCABULARY -->
+  <section class="view" id="view-vocab">
+    <div class="card">
+      <h2>📖 אוצר מילים וביטויים (10 המילים מהכיתה)</h2>
+      <div class="subtabs" id="vocabSubtabs">
+        <button class="subtab active" data-vtab="cards">🃏 כרטיסיות הפוכות</button>
+        <button class="subtab" data-vtab="match">🔗 התאמת מושגים (כמו שאלה 1)</button>
+        <button class="subtab" data-vtab="table">📋 טבלה עם טשטוש לבדיקה</button>
+      </div>
+
+      <div id="vtab-cards">
+        <p class="muted small" style="margin:0 0 12px;">לחצי על כל כרטיסייה כדי להפוך ולראות את הפירוש וההסבר. כשאת מרגישה בטוחה במילה, לחצי על "שולטת בזה ✓" מתחתיה.</p>
+        <div class="fc-grid" id="flashcardsGrid"></div>
+      </div>
+
+      <div id="vtab-match" style="display:none;">
+        <p class="muted small" style="margin:0 0 12px;">בדיוק כמו <strong>שאלה 1 בבוחן לתרגול</strong>: לחצי על מילה בטור הימני ואז על הפירוש המתאים לה בטור השמאלי!</p>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px;">
+          <button class="btn sm plum" id="newMatchRoundBtn">🎲 סבב התאמה חדש (5 מילים)</button>
+          <span class="small muted" id="matchStatus"></span>
+        </div>
+        <div class="match-grid">
+          <div class="match-col" id="matchTerms"></div>
+          <div class="match-col" id="matchDefs"></div>
+        </div>
+      </div>
+
+      <div id="vtab-table" style="display:none;">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px;">
+          <button class="btn sm secondary" id="toggleBlurBtn">👁️ טשטש פירושים לבדיקה עצמית</button>
+          <span class="small muted">כשמטושטש, לחצי על כל שורה כדי להציץ בפירוש.</span>
+        </div>
+        <div class="table-wrap" id="vocabTableWrap">
+          <table class="study-table">
+            <thead><tr><th>המילה / הביטוי</th><th>הפירוש</th><th>איפה זה מופיע / דוגמה מקורית</th></tr></thead>
+            <tbody id="vocabTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: CHAPTER 8 & SAUL -->
+  <section class="view" id="view-ch8">
+    <div class="subtabs" id="ch8Subtabs">
+      <button class="subtab active" data-ctab="story">📜 שמואל א׳ פרק ח׳ — הסיפור ותרגול</button>
+      <button class="subtab" data-ctab="takes">👑 מה המלך "ייקח"? (שאלה 4)</button>
+      <button class="subtab" data-ctab="saul">🛡️ תכונות שאול — בחרי 2! (שאלה 5)</button>
+    </div>
+
+    <div id="ctab-story">
+      <div class="split-pane">
+        <div class="card sticky-pane">
+          <h3>📌 סיכום קצר ופסוקי מפתח</h3>
+          <p class="small" style="line-height:1.6;">כשהזדקן שמואל, הוא מינה את בניו לשופטים בבאר שבע — אך הם היטו משפט ולקחו שוחד. חשוב לזכור: <strong>שופט אינו תפקיד שעובר בירושה!</strong></p>
+          <div class="bible-quote" style="background:var(--bg-soft);padding:10px 12px;border-radius:11px;border-right:4px solid var(--gold);margin:10px 0;">
+            "שִׂימָה־לָּנוּ מֶלֶךְ לְשָׁפְטֵנוּ כְּכָל־הַגּוֹיִם"
+          </div>
+          <p class="small" style="line-height:1.6;margin:6px 0;"><strong>3 סיבות שהעם מבקש מלך:</strong> (1) שישפוט אותו, (2) שיהיה כמו לכל העמים, (3) שיצא לפניו וילחם במלחמות.</p>
+          <p class="small" style="line-height:1.6;margin:6px 0;"><strong>2 סיבות ששמואל מתנגד / נעלב:</strong> (1) עם ישראל יתייחד כשה׳ הוא המלך היחיד ולא ככל הגויים, (2) ייתכן שנעלב אישית וחשב שהעם לא מרוצה מהנהגתו.</p>
+          <div class="bible-quote" style="background:var(--teal-soft);padding:10px 12px;border-radius:11px;border-right:4px solid var(--teal);margin:10px 0;">
+            "כִּי לֹא אֹתְךָ מָאָסוּ כִּי־אֹתִי מָאֲסוּ מִמְּלֹךְ עֲלֵיהֶם"
+          </div>
+          <p class="small muted" style="margin:0;line-height:1.5;">המילה החוזרת בנאום האזהרה היא <strong>"ייקח"</strong> — היא מדגישה את הסכנה שהמלך ינצל את כוחו לקחת מהעם אנשים, רכוש ומשאבים.</p>
+        </div>
+
+        <div id="ch8QuestionsWrap"></div>
+      </div>
+    </div>
+
+    <div id="ctab-takes" style="display:none;">
+      <div class="card">
+        <h2>👑 אימון לשאלה 4: 3 דברים שהמלך עלול לקחת מהעם</h2>
+        <p class="muted small" style="margin:0 0 10px;">לחצי על <strong>שלושה</strong> דברים שמופיעים באזהרת "משפט המלך" של שמואל (היזהרי ממלכודות שלא הופיעו בנאום!):</p>
+        <div class="chip-pool" id="takesPool"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+          <button class="btn gold" id="checkTakesBtn">בדקי את הבחירה</button>
+          <button class="btn secondary" id="clearTakesBtn">נקה בחירה</button>
+        </div>
+        <div class="feedback" id="takesFeedback"></div>
+      </div>
+
+      <div class="card">
+        <h3>✍️ תרגול שאלה פתוחה (כמו שאלה 3 בבוחן)</h3>
+        <p class="q-prompt" style="margin-bottom:8px;">מדוע העם הרגיש שהוא זקוק לשינוי בשיטת ההנהגה, וכיצד שמואל הרגיש בעקבות הבקשה?</p>
+        <textarea id="ch8OpenInput" placeholder="כתבי כאן בקצרה את התשובה שלך (אופציונלי — רק כדי להתאמן)..."></textarea>
+        <button class="btn sm secondary" style="margin-top:8px;" data-toggle-model="ch8Model">הצג תשובה לדוגמה</button>
+        <div class="model-box" id="ch8Model">
+          <strong>תשובה לדוגמה:</strong> העם רצה שינוי בגלל שבניו של שמואל, שמונו לשופטים בבאר שבע, היטו משפט ולקחו שוחד — ולכן העם איבד אמון בהנהגה הנוכחית ורצה מלך שישפוט אותו וילחם במלחמותיו כמו לכל העמים. שמואל הרגיש פגוע ונעלב: הן משום שחשש שעם ישראל יאבד את הייחוד שלו (שה׳ הוא המלך האמיתי), והן משום שאולי הרגיש שהעם דוחה אותו אישית.
+        </div>
+      </div>
+    </div>
+
+    <div id="ctab-saul" style="display:none;">
+      <div class="card">
+        <h2>🛡️ תכונות האופי של שאול — בחרי 2 שאת הכי זוכרת!</h2>
+        <p class="muted small" style="margin:0 0 8px;">לבוחן צריך לדעת <strong>שתי תכונות בלבד</strong>. סמני "⭐ התכונה שלי" על 2 תכונות כדי לשמור אותן כצמד המנצח שלך! <span id="pinnedSummary" style="font-weight:700;color:var(--gold);"></span></p>
+        <div class="traits-grid" id="traitsGrid"></div>
+      </div>
+
+      <div class="card">
+        <h3>✍️ תרגול שאלה 5: איך תכונה עוזרת או מקשה על מלך?</h3>
+        <p class="q-prompt" style="margin-bottom:8px;">בחרי תכונה אחת של שאול והסבירי כיצד היא יכולה <strong>לעזור לו</strong> או <strong>להקשות עליו</strong> בתפקידו כמלך.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
+          <label class="small" style="font-weight:700;">בחרי תכונה:</label>
+          <select id="saulTraitSelect"></select>
+        </div>
+        <textarea id="saulOpenInput" placeholder="נסי לנסח משפט אחד שמראה יתרון או אתגר בתפקיד המלך..."></textarea>
+        <button class="btn sm plum" style="margin-top:8px;" id="showSaulModelBtn">הצג תשובה לדוגמה לתכונה שבחרת</button>
+        <div class="model-box" id="saulModelBox"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: POWER & INFLUENCE -->
+  <section class="view" id="view-power">
+    <div class="card">
+      <h2>⚡ משחק סיווג: כוח או השפעה + איזה מקור?</h2>
+      <p class="muted small" style="margin:0 0 12px;">קראי כל תרחיש (מהחיים או מהתנ״ך): בחרי גם אם מדובר ב<strong>כוח</strong> או <strong>השפעה</strong>, וגם איזה מ<strong>חמשת המקורות</strong> מופעל כאן!</p>
+      <div id="classifierWrap"></div>
+    </div>
+
+    <div class="card">
+      <h2>✍️ בונה תשובה לשאלה 2 בבוחן לתרגול</h2>
+      <p class="muted small" style="margin:0 0 10px;">בבוחן מבקשים לבחור מקור אחד שבו <strong>שמואל</strong> משתמש, להסביר במילים שלך, ולהביא דוגמה מהפסוקים. בחרי מקור וראי שלד מוכן לתשובה מלאה:</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
+        <label class="small" style="font-weight:700;">בחרי מקור אצל שמואל:</label>
+        <select id="q2SourceSelect"></select>
+      </div>
+      <div id="q2BuilderGuide" style="background:var(--bg-soft);border-radius:12px;padding:13px 14px;font-size:14px;line-height:1.6;"></div>
+      <textarea id="q2Input" style="margin-top:10px;" placeholder="נסי לכתוב כאן את התשובה שלך במילים שלך..."></textarea>
+      <button class="btn sm teal" style="margin-top:8px;" data-toggle-model="q2ModelBox">הצג תשובה לדוגמה עם פסוק</button>
+      <div class="model-box" id="q2ModelBox"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 5: QUICK STAR MIX -->
+  <section class="view" id="view-arcade">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+        <div>
+          <h2 style="margin:0;">🎯 מיקס כוכבים (10 שאלות אקראיות)</h2>
+          <p class="muted small" style="margin:2px 0 0;">שאלה אחת בכל פעם מכל נושאי הבוחן. סיום סיבוב מלא מזכה בבונוס <strong>+5 ⭐</strong>!</p>
+        </div>
+        <button class="btn gold sm" id="restartArcadeBtn">🎲 סיבוב חדש</button>
+      </div>
+      <div class="arcade-progress"><div class="arcade-fill" id="arcadeFill" style="width:0%"></div></div>
+      <div id="arcadeStage"></div>
+    </div>
+  </section>
+</main>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="mobile-nav" aria-label="ניווט תחתון">
+  <button class="mnav-btn active" data-view="learn"><span class="ico">🎬</span><span>למידה</span></button>
+  <button class="mnav-btn" data-view="vocab"><span class="ico">📖</span><span>מילים</span></button>
+  <button class="mnav-btn" data-view="ch8"><span class="ico">⚖️</span><span>פרק ח׳</span></button>
+  <button class="mnav-btn" data-view="power"><span class="ico">⚡</span><span>כוח</span></button>
+  <button class="mnav-btn" data-view="arcade"><span class="ico">🎯</span><span>מיקס</span></button>
+</nav>
+
+<script>
+(() => {
+  'use strict';
+
+  const STORAGE_KEY = 'sol_bible_mafteach_v1';
+  const defaultState = {
+    stars: 0,
+    streak: 0,
+    solvedIds: {},
+    watchedClips: {},
+    knownVocab: {},
+    pinnedTraits: ['צנוע', 'טוב לב ומכבד הורים'],
+    topicStars: { vocab: 0, ch8: 0, power: 0, saul: 0, learn: 0 }
+  };
+
+  let state = loadState();
+  function loadState() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      return raw ? { ...defaultState, ...raw, topicStars: { ...defaultState.topicStars, ...(raw.topicStars || {}) } } : structuredClone(defaultState);
+    } catch { return structuredClone(defaultState); }
+  }
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    renderHud();
+  }
+
+  function popStar(text, anchorEl) {
+    const el = document.createElement('div');
+    el.className = 'star-pop';
+    el.textContent = text;
+    if (anchorEl && anchorEl.getBoundingClientRect) {
+      const r = anchorEl.getBoundingClientRect();
+      el.style.left = Math.max(20, Math.min(window.innerWidth - 90, r.left + r.width / 2 - 20)) + 'px';
+      el.style.top = Math.max(60, r.top) + 'px';
+    } else {
+      el.style.left = '50%';
+      el.style.top = '110px';
+    }
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1100);
+  }
+
+  function award(amount, topic, uniqueId, anchorEl) {
+    if (uniqueId && state.solvedIds[uniqueId]) return false;
+    if (uniqueId) state.solvedIds[uniqueId] = true;
+    state.stars += amount;
+    state.streak += 1;
+    if (topic && state.topicStars[topic] !== undefined) state.topicStars[topic] += amount;
+    saveState();
+    popStar(`+${amount} ⭐`, anchorEl);
+    return true;
+  }
+
+  function miss() {
+    state.streak = 0;
+    saveState();
+  }
+
+  // ==================== DATA ====================
+  const MEDALS = [
+    { id: 'learn', icon: '🎬', label: 'אלופת הסרטונים', check: () => Object.keys(state.watchedClips).length >= 3 },
+    { id: 'vocab', icon: '📖', label: 'אוצר מילים', check: () => state.topicStars.vocab >= 4 },
+    { id: 'ch8', icon: '👑', label: 'משפט המלך', check: () => state.topicStars.ch8 >= 4 },
+    { id: 'power', icon: '⚡', label: 'כוח והשפעה', check: () => state.topicStars.power >= 4 },
+    { id: 'saul', icon: '🛡️', label: 'מומחית שאול', check: () => state.pinnedTraits.length === 2 && state.topicStars.saul >= 1 }
+  ];
+
+  // Animated Clips (pure SVG + CSS keyframes + Hebrew subtitles)
+  const CLIPS = [
+    {
+      id: 'ch8',
+      tab: '👑 משפט המלך (פרק ח׳)',
+      badge: 'שמואל א׳ · פרק ח׳',
+      src: 'clips/01_mishpat_hamelech_cartoon.mp4',
+      duration: '0:34',
+      note: '<strong>לזכור לבוחן:</strong> בנאום "משפט המלך" חוזרת המילה <strong>"ייקח"</strong> — שמואל מזהיר שהמלך עלול לנצל את כוחו לקחת בנים, בנות, שדות ורכוש.'
+    },
+    {
+      id: 'power',
+      tab: '⚡ כוח מול השפעה',
+      badge: 'כוח והשפעה',
+      src: 'clips/02_power_vs_influence_cartoon.mp4',
+      duration: '0:27',
+      note: '<strong>השורה התחתונה:</strong> ב<strong>כוח</strong> — אנשים עושים כי הם חייבים (מבחוץ). ב<strong>השפעה</strong> — אנשים עושים כי הם בחרו בכך (מבפנים).'
+    },
+    {
+      id: 'sources',
+      tab: '🧭 5 המקורות של שמואל',
+      badge: 'חמשת המקורות',
+      src: 'clips/03_five_sources_samuel_cartoon.mp4',
+      duration: '0:27',
+      note: '<strong>שורה תחתונה של המורה:</strong> כששמואל פועל מעמדת <strong>כוח</strong>, הוא לרוב משתמש ב<strong>סמכות פורמלית</strong>!'
+    },
+    {
+      id: 'saul',
+      tab: '🛡️ תכונות שאול (רק 2!)',
+      badge: 'שמואל א׳ · ט׳–י׳',
+      src: 'clips/04_saul_traits_cartoon.mp4',
+      duration: '0:27',
+      note: '<strong>לזכור לבוחן:</strong> צריך לדעת <strong>שתי תכונות בלבד</strong>! אפשר לבחור למשל: <strong>צנוע</strong> + <strong>טוב לב ומכבד הורים</strong> (או נחבא אל הכלים = ביישן וחסר ביטחון).'
+    },
+    {
+      id: 'bonus',
+      tab: '✨ בונוס: 3 אותות ו־3 המלכות',
+      badge: 'שמואל א׳ · י׳–י״א',
+      src: 'clips/05_signs_and_coronations_cartoon.mp4',
+      duration: '0:21',
+      note: '<strong>בונוס מהכיתה:</strong> שלושת האותות מחזקים את ביטחונו של שאול — ושלוש ההמלכות עוזרות לעם לקבל אותו בהדרגה ובהסכמה מלאה.'
+    }
+  ];
+
+  // Official 10 Vocabulary Terms (with original context sentences per playbook)
+  const VOCAB = [
+    { id: 'v1', term: 'מנה אחת אפים', def: 'מנה כפולה.', ctx: 'מקור: שמואל א׳ א׳, ה׳ — כשמראים למישהו אהבה מיוחדת.' },
+    { id: 'v2', term: 'עקרה', def: 'מי שאינה מסוגלת להביא ילדים או צאצאים לעולם.', ctx: 'בסיפור חנה: התפללה לה׳ וזכתה בשמואל.' },
+    { id: 'v3', term: 'בן בליעל', def: 'כינוי לאדם בעל תכונות מוסריות שליליות או מעשים רעים.', ctx: 'דוגמה: מי שלועג ופוגע בזולת ללא סיבה.' },
+    { id: 'v4', term: 'מימים ימימה', def: 'מדי שנה בשנה (באופן קבוע בכל שנה).', ctx: 'דוגמה: "מימים ימימה אנו נוסעים לבקר את סבתא בחג."' },
+    { id: 'v5', term: 'גוי', def: 'אדם שאינו יהודי.', ctx: 'בפרק ח׳: העם מבקש מלך "ככל הגויים".' },
+    { id: 'v6', term: 'אדם מושחת', def: 'מי שמנצל כוח או מעמד לטובת בצע כסף, שוחד או טובות הנאה.', ctx: 'כמו שופט שלוקח שוחד כדי לשנות פסק דין.' },
+    { id: 'v7', term: 'נס על נפשו', def: 'לברוח או להימלט במהירות ממקום מסוכן כדי להציל את החיים.', ctx: 'דוגמה: כשפרצה שריפה, כולם נסו על נפשם.' },
+    { id: 'v8', term: 'התקבצו', def: 'התאספו, התכנסו יחד.', ctx: 'דוגמה: התלמידים התקבצו בחצר לשמוע הודעה חשובה.' },
+    { id: 'v9', term: 'נחבא אל הכלים', def: 'אדם ביישן, צנוע ומופנם שאינו אוהב להתבלט או לחפש פרסום.', ctx: 'דוגמה: זמר מוכשר שמתבייש לעמוד בקדמת הבמה.' },
+    { id: 'v10', term: 'חפש אתונות ומצא מלוכה', def: 'השיג דבר יקר ערך בעקבות חיפוש אחר דבר הפחות בערכו.', ctx: 'דוגמה: הלכה לקנות מחברת — וגילתה חוג ציור חלומי!' }
+  ];
+
+  // Chapter 8 Questions (original wording, mirroring real exam styles)
+  const CH8_QS = [
+    {
+      id: 'ch8_q1', type: 'mc', tag: 'שמואל א׳ פרק ח׳',
+      prompt: 'מדוע התעקשו זקני ישראל להיפגש עם שמואל ולבקש מלך?',
+      opts: [
+        'כי בניו של שמואל היטו משפט ולקחו שוחד, והעם רצה הנהגה חדשה',
+        'כי שמואל סירב לשפוט בבאר שבע וברח מהארץ',
+        'כי היה כתוב בחוק שתפקיד השופט חייב לעבור בירושה למלך',
+        'כי שאול הכריח את העם להכתיר אותו'
+      ],
+      correct: 0,
+      exp: 'בני שמואל ניצלו את תפקידם לרעה — לקחו שוחד והיטו משפט — ולכן הזקנים התקבצו וביקשו מלך שישפוט אותם.'
+    },
+    {
+      id: 'ch8_q2', type: 'mc', tag: 'שמואל א׳ פרק ח׳',
+      prompt: 'מהי אחת הסיבות לכך ש"וירע הדבר בעיני שמואל"?',
+      opts: [
+        'שמואל חשש שעם ישראל יאבד את ייחודו (כשה׳ הוא המלך היחיד) וגם עלול להיעלב אישית',
+        'שמואל רצה להפוך למלך בעצמו',
+        'שמואל חשב שמלחמות הן דבר קל שלא דורש מנהיג',
+        'שמואל פחד שבניו יפוטרו ללא פיצוי'
+      ],
+      correct: 0,
+      exp: 'יש שתי סיבות: (1) שמואל לא רצה שישראל יהיו ככל הגויים ויאבדו את ייחודם, (2) שמואל עלול לקחת זאת אישית ולהיעלב.'
+    },
+    {
+      id: 'ch8_q3', type: 'tf', tag: 'נכון / לא נכון',
+      prompt: 'נכון או לא נכון: תפקיד השופט בתנ״ך עובר בירושה מאב לבן.',
+      opts: ['נכון', 'לא נכון'],
+      correct: 1,
+      exp: 'לא נכון! תפקיד השופט הוא תפקיד מנהיגות שאינו מבוסס על ירושה משפחתית.'
+    },
+    {
+      id: 'ch8_q4', type: 'mc', tag: 'מילת מפתח',
+      prompt: 'איזו מילה חוזרת שוב ושוב בנאום האזהרה "משפט המלך" של שמואל?',
+      opts: ['ייתן', 'ייקח', 'יברח', 'ישמח'],
+      correct: 1,
+      exp: 'המילה "ייקח" מדגישה את הסכנה שהמלך ינצל את כוחו כדי לקחת מהעם אנשים, שדות ורכוש לטובתו האישית.'
+    },
+    {
+      id: 'ch8_q5', type: 'mc', tag: 'תשובת ה׳',
+      prompt: 'איך ה׳ עונה לשמואל כשהוא מתפלל אליו בעקבות בקשת העם?',
+      opts: [
+        'אוסר עליו בכל תוקף למנות מלך',
+        'אומר שהעם לא מאס בשמואל אישית אלא מאס במלכות ה׳ — ומורה להקשיב להם',
+        'אומר לשמואל להעניש את כל זקני ישראל',
+        'בוחר מיד בשאול בלי להזהיר את העם'
+      ],
+      correct: 1,
+      exp: 'ה׳ מרגיע את שמואל ("כי לא אותך מאסו כי אותי מאסו") ובכל זאת מורה לו לשמוע בקול העם.'
+    }
+  ];
+
+  // What will the king take? (Question 4 interactive builder)
+  const TAKES_POOL = [
+    { id: 't1', label: 'בנים (לחיילים ולשירות בצבא)', ok: true },
+    { id: 't2', label: 'בנות (לרוקחות, טבחות ואופות)', ok: true },
+    { id: 't3', label: 'שדות, כרמים וצאן', ok: true },
+    { id: 't4', label: 'מטוסי קרב ומחשבים', ok: false },
+    { id: 't5', label: 'כרטיסי טיסה לחו״ל', ok: false },
+    { id: 't6', label: 'עשירית מהיבול ורכוש העם למשרתיו', ok: true },
+    { id: 't7', label: 'רשות לעשות חוגי ספורט בחינם', ok: false }
+  ];
+
+  // All 6 traits of Saul
+  const SAUL_TRAITS = [
+    {
+      name: 'טוב לב ומכבד הורים',
+      how: 'יוצא למסע ארוך לחפש את האתונות של אביו בלי להתלונן, ולאחר מכן דואג שאביו לא ידאג להם.',
+      verse: '״לְכָה וְנָשׁוּבָה — פֶּן יֶחְדַּל אָבִי מִן הָאֲתֹנוֹת וְדָאַג לָנוּ״ (ט׳, ה׳)',
+      pro: 'מנהיג אכפתי שדואג לרגשות של אחרים ולרווחת העם.',
+      con: 'לפעמים טוב לב ורגשנות מקשים לקבל החלטות קשוחות בשעת משבר.'
+    },
+    {
+      name: 'נחוש (מתעקש במשימה)',
+      how: 'לא מוותר בקלות: עובר מאזור לאזור במשך שלושה ימים כדי לחפש את האתונות.',
+      verse: '״וַיַּעֲבֹר בְּהַר אֶפְרַיִם... וְלֹא מָצָאוּ״ (ט׳, ד׳–ה׳)',
+      pro: 'עוזר לו להתמיד במשימות מורכבות, להגן על העם ולא להישבר בקלות.',
+      con: 'עקשנות יתר עלולה לעיתים להקשות על עצירה והקשבה לשינוי כיוון.'
+    },
+    {
+      name: 'לא מתנשא וקשוב לאחרים',
+      how: 'למרות שהוא ממשפחה עשירה וחשובה, הוא מדבר עם הנער בגובה העיניים ומקבל את הצעתו ללכת לשמואל.',
+      verse: '״וַיֹּאמֶר שָׁאוּל לְנַעֲרוֹ טוֹב דְּבָרְךָ, לְכָה נֵלֵכָה״ (ט׳, י׳)',
+      pro: 'מאפשר לו להקשיב לעצות טובות מיועצים ומהעם ולשמור על חיבור אמיתי.',
+      con: 'הקשבת יתר לאחרים עלולה לפעמים להוביל לכך שיזרום עם דעות של אחרים במקום להוביל בעצמו.'
+    },
+    {
+      name: 'צנוע',
+      how: 'כששמואל רומז לו על המלוכה, הוא מתפלא ואומר שהוא מהשבט הקטן ביותר (בנימין) וממשפחה פשוטה.',
+      verse: '״הֲלוֹא בֶן־יְמִינִי אָנֹכִי מִקַּטַנֵּי שִׁבְטֵי יִשְׂרָאֵל״ (ט׳, כ״א)',
+      pro: 'מונע מהמלך להתנהג בגאווה ובכוחניות כלפי העם (בניגוד לאזהרת משפט המלך!).',
+      con: 'צניעות מוגזמת עלולה להיראות כחוסר ביטחון ולהקשות על הקרנת סמכות.'
+    },
+    {
+      name: 'מעט חסר ביטחון וביישן',
+      how: 'זקוק לשלושה אותות כדי להאמין שמתאים למלוכה — ובטקס במצפה הוא מתחבא בין הכלים ("נחבא אל הכלים").',
+      verse: '״הִנֵּה הוּא נֶחְבָּא אֶל הַכֵּלִים״ (י׳, כ״ב)',
+      pro: 'מראה שאינו תאב כוח או פרסום ואינו ממהר להשתלט.',
+      con: 'מקשה עליו לעמוד מול קהל גדול, לענות למתנגדים ולגלות מנהיגות נחושה.'
+    },
+    {
+      name: 'פאסיבי ולא החלטי',
+      how: 'הנער יוזם ללכת לשמואל וגם מוצא את רבע שקל הכסף; שאול בעיקר מקשיב ומבצע מה שאומרים לו.',
+      verse: '״וַיֹּסֶף הַנַּעַר לַעֲנוֹת... הִנֵּה נִמְצָא בְיָדִי רֶבַע שֶׁקֶל כָּסֶף״ (ט׳, ו׳–ח׳)',
+      pro: 'מקבל הנחיות ומקשיב בסבלנות לשמואל הנביא.',
+      con: 'מלך צריך ליזום, לקחת אחריות ולהחליט בעצמו — פאסיביות עלולה לעכב פעולה במצבי חירום.'
+    }
+  ];
+
+  const SOURCES_LIST = ['יחסי אנוש', 'הזדהות', 'ערכים', 'סמכות מקצועית', 'סמכות פורמלית'];
+
+  // Classifier Scenarios (original + Samuel examples)
+  const CLASSIFY_ITEMS = [
+    {
+      id: 'cl1',
+      text: 'רופאה מנוסה מסבירה למטופל למה כדאי לבצע בדיקה מסוימת, והוא מסכים כי הוא סומך על הידע שלה.',
+      pi: 'השפעה',
+      src: 'סמכות מקצועית',
+      exp: 'הוא בוחר להקשיב לה כי יש לה ידע וניסיון מקצועי שאין לו — בלי שהיא מכריחה אותו.'
+    },
+    {
+      id: 'cl2',
+      text: 'שוטר תנועה עוצר נהג שמדבר בטלפון ונותן לו קנס לפי החוק.',
+      pi: 'כוח',
+      src: 'סמכות פורמלית',
+      exp: 'השוטר מפעיל עונש מתוקף התפקיד הרשמי והחוק שנותן לו סמכות.'
+    },
+    {
+      id: 'cl3',
+      text: 'תלמידה מארגנת איסוף ספרים למשפחות נזקקות, וחברים מצטרפים אליה כי הם מאמינים בעזרה לזולת.',
+      pi: 'השפעה',
+      src: 'ערכים',
+      exp: 'איש לא הכריח אותם — הם פועלים מתוך אמונה משותפת בערך של נתינה.'
+    },
+    {
+      id: 'cl4',
+      text: 'מדריך בחוג מכיר כל משתתף בשמו, שואל לשלומו לפני הפעולה, וכולם משתפים איתו פעולה בשמחה.',
+      pi: 'השפעה',
+      src: 'יחסי אנוש',
+      exp: 'הקשר האישי, ההקשבה והאכפתיות יוצרים רצון פנימי לשתף פעולה.'
+    },
+    {
+      id: 'cl5',
+      text: 'מנהל קבוצה מודיע: "מי שינצח במשחקון היום יקבל פטור מהרמת הציוד!"',
+      pi: 'כוח',
+      src: 'סמכות פורמלית',
+      exp: 'זהו גמול (פרס) חיצוני מתוקף תפקיד המנהל — לכן זה כוח (ולא השפעה!).'
+    },
+    {
+      id: 'cl6',
+      text: 'שמואל פוקד על שאול אחרי המשיחה: "רד לפניי אל הגלגל ותחכה לי שבעה ימים!" (שמואל א׳ י׳, ח׳)',
+      pi: 'כוח',
+      src: 'סמכות פורמלית',
+      exp: 'שמואל לא שואל לדעתו של שאול אלא נותן הוראה מחייבת מתוקף תפקידו כנביא ומנהיג.'
+    },
+    {
+      id: 'cl7',
+      text: 'ספורטאית נערצת מספרת איך התגברה על כישלונות, ובני נוער רבים בוחרים לאמץ את הדרך שלה.',
+      pi: 'השפעה',
+      src: 'הזדהות',
+      exp: 'הם רואים בה מודל לחיקוי ומזדהים עם הסיפור והדרך שלה.'
+    }
+  ];
+
+  // Question 2 Builder (exact sources Samuel uses)
+  const Q2_SAMUEL = {
+    'יחסי אנוש': {
+      kind: 'השפעה',
+      guide: 'הסבירי ששמואל לא חיכה שיבואו אליו מרחוק, אלא הגיע בעצמו לעם ויצר קרבה ואמון אישי.',
+      model: '<strong>תשובה לדוגמה:</strong> שמואל משתמש ב<strong>יחסי אנוש</strong> (דרך של השפעה). במקום לשבת במקום אחד, הוא טורח לנסוע מדי שנה אל ארבע ערים (בית אל, הגלגל, המצפה והרמה) כדי לשפוט את העם מקרוב — וכך יוצר אכפתיות, זמינות ואמון. <strong>דוגמה מהפסוקים:</strong> שמואל א׳, פרק ז׳, פסוקים ט״ו–י״ז (סבב השיפוט השנתי בערי ישראל).'
+    },
+    'ערכים': {
+      kind: 'השפעה',
+      guide: 'הסבירי ששמואל פנה לאמונה המשותפת ולמוסר — והעם שינה את דרכו מרצונו החופשי.',
+      model: '<strong>תשובה לדוגמה:</strong> שמואל משתמש ב<strong>ערכים</strong> (דרך של השפעה). הוא אינו מאיים בעונש, אלא מזכיר לעם את האמונה בה׳ ואת הדרך הנכונה. העם מאמין בכך וחוזר בתשובה מרצונו. <strong>דוגמה מהפסוקים:</strong> שמואל א׳, פרק ז׳, פסוקים ג׳–ו׳ (הנאום במצפה — העם צם ומתפלל מרצונו).'
+    },
+    'סמכות מקצועית': {
+      kind: 'השפעה (שלא הצליחה)',
+      guide: 'הסבירי ששמואל השתמש בידע ובניסיון שלו בהנהגה כדי לחזות ולהסביר מה יקרה תחת מלך.',
+      model: '<strong>תשובה לדוגמה:</strong> שמואל משתמש ב<strong>סמכות מקצועית</strong> (וגם בערכים) בנאום "משפט המלך". הוא מזהיר ומסביר מניסיונו מה יקרה אם יהיה מלך — זו עדיין <strong>השפעה</strong> (גם אם לא הצליחה), כי הוא מנסה לשכנע בהיגיון ולא מכריח. <strong>דוגמה מהפסוקים:</strong> שמואל א׳, פרק ח׳, פסוקים י׳–י״ח.'
+    },
+    'סמכות פורמלית': {
+      kind: 'כוח',
+      guide: 'הסבירי ששמואל פעל מתוקף התפקיד הרשמי שלו כנביא ומנהיג, ללא צורך לשכנע או לבקש הסכמה.',
+      model: '<strong>תשובה לדוגמה:</strong> שמואל משתמש ב<strong>סמכות פורמלית</strong> (דרך של כוח) כשהוא קובע ומחליט מתוקף תפקידו הרשמי כמנהיג ישראל. <strong>דוגמה מהפסוקים:</strong> מינוי בניו לשופטים (שמואל א׳ ח׳, א׳) או הפקודה לשאול להמתין שבעה ימים בגלגל (שמואל א׳ י׳, ח׳).'
+    },
+    'הזדהות': {
+      kind: 'השפעה',
+      guide: 'במסמך של המורה הדוגמאות המרכזיות לשמואל הן יחסי אנוש, ערכים, סמכות מקצועית וסמכות פורמלית — אבל אפשר להסביר הזדהות כמודל לחיקוי!',
+      model: '<strong>טיפ לבוחן:</strong> הכי בטוח לבחור לשאלה 2 אחד מארבעת המקורות עם הדוגמאות המפורשות מהדף של המורה (<strong>יחסי אנוש</strong>, <strong>ערכים</strong>, <strong>סמכות מקצועית</strong> או <strong>סמכות פורמלית</strong>). אם את בוחרת בהזדהות, הסבירי ששמואל שימש מודל לחיקוי של יושר והנהגה מוסרית לאורך חייו.'
+    }
+  };
+
+  // ==================== NAVIGATION ====================
+  function switchView(viewId) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    const target = document.getElementById('view-' + viewId);
+    if (target) target.classList.add('active');
+    document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === viewId));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  document.querySelectorAll('[data-view]').forEach(btn => {
+    btn.addEventListener('click', () => switchView(btn.dataset.view));
+  });
+
+  function renderHud() {
+    document.getElementById('starCount').textContent = state.stars;
+    document.getElementById('streakCount').textContent = state.streak;
+    const row = document.getElementById('medalsRow');
+    row.innerHTML = MEDALS.map(m => {
+      const earned = m.check();
+      return `<span class="medal-chip ${earned ? 'earned' : ''}">${earned ? '🏅' : '🔒'} ${m.icon} ${m.label}</span>`;
+    }).join('');
+  }
+
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    if (confirm('לאפס את הכוכבים, הרצף וההתקדמות?')) {
+      state = structuredClone(defaultState);
+      saveState();
+      renderVocabCards();
+      renderTraits();
+      renderCh8Questions();
+      renderClassifier();
+      renderClipTabs();
+      startArcade();
+    }
+  });
+
+  // Generic model toggle buttons
+  document.querySelectorAll('[data-toggle-model]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const box = document.getElementById(btn.dataset.toggleModel);
+      box.classList.toggle('show');
+    });
+  });
+
+  // ==================== 1. VIDEO CLIPS PLAYER (REAL MP4) ====================
+  let curClipIdx = 0;
+  let curRate = 1;
+  const clipVideo = document.getElementById('clipVideo');
+
+  function renderClipTabs() {
+    const wrap = document.getElementById('clipTabs');
+    wrap.innerHTML = CLIPS.map((c, i) => `
+      <button class="subtab ${i === curClipIdx ? 'active' : ''}" data-clip="${i}">
+        ${c.tab} ${state.watchedClips[c.id] ? '<span class="done-dot">✓</span>' : ''}
+      </button>`).join('');
+    wrap.querySelectorAll('[data-clip]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        curClipIdx = Number(btn.dataset.clip);
+        renderClipTabs();
+        loadClip(true);
+      });
+    });
+  }
+
+  function loadClip(autoplay) {
+    const clip = CLIPS[curClipIdx];
+    clipVideo.src = clip.src;
+    clipVideo.playbackRate = curRate;
+    document.getElementById('playerClipBadge').textContent = clip.badge;
+    document.getElementById('playerDuration').textContent = 'אורך: ' + clip.duration;
+    document.getElementById('playerKeyNote').innerHTML = clip.note;
+    const dl = document.getElementById('downloadClipBtn');
+    dl.href = clip.src;
+    if (autoplay) clipVideo.play().catch(() => {});
+  }
+
+  clipVideo.addEventListener('ended', () => {
+    const clip = CLIPS[curClipIdx];
+    if (!state.watchedClips[clip.id]) {
+      state.watchedClips[clip.id] = true;
+      award(2, 'learn', 'clip_' + clip.id, document.getElementById('playerShell'));
+      renderClipTabs();
+    }
+  });
+
+  document.querySelectorAll('.speed-opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      curRate = Number(btn.dataset.rate);
+      clipVideo.playbackRate = curRate;
+      document.querySelectorAll('.speed-opt').forEach(b => b.classList.toggle('primary', b === btn));
+    });
+  });
+
+  // ==================== 2. VOCABULARY ====================
+  document.querySelectorAll('#vocabSubtabs .subtab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#vocabSubtabs .subtab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      ['cards', 'match', 'table'].forEach(id => {
+        document.getElementById('vtab-' + id).style.display = (btn.dataset.vtab === id) ? 'block' : 'none';
+      });
+    });
+  });
+
+  function renderVocabCards() {
+    const grid = document.getElementById('flashcardsGrid');
+    grid.innerHTML = VOCAB.map(v => `
+      <div>
+        <div class="flashcard ${state.knownVocab[v.id] ? 'known' : ''}" data-fid="${v.id}">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <span class="fc-check">✓</span>
+              <div class="word">${v.term}</div>
+              <div class="hint">לחצי להפוך</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="def">${v.def}</div>
+              <div class="ctx">${v.ctx}</div>
+            </div>
+          </div>
+        </div>
+        <button class="btn sm secondary" style="width:100%;margin-top:6px;" data-know="${v.id}">
+          ${state.knownVocab[v.id] ? 'שולטת בזה ✓' : 'סמני "שולטת בזה"'}
+        </button>
+      </div>`).join('');
+
+    grid.querySelectorAll('.flashcard').forEach(fc => {
+      fc.addEventListener('click', () => fc.classList.toggle('flipped'));
+    });
+    grid.querySelectorAll('[data-know]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const id = btn.dataset.know;
+        const wasKnown = !!state.knownVocab[id];
+        state.knownVocab[id] = !wasKnown;
+        if (!wasKnown) award(1, 'vocab', 'know_' + id, e.currentTarget);
+        else saveState();
+        renderVocabCards();
+      });
+    });
+  }
+
+  // Vocab Table with Blur Toggle
+  const tbody = document.getElementById('vocabTableBody');
+  tbody.innerHTML = VOCAB.map(v => `
+    <tr>
+      <td><strong>${v.term}</strong></td>
+      <td class="blur-cell">${v.def}</td>
+      <td class="small muted blur-cell">${v.ctx}</td>
+    </tr>`).join('');
+  tbody.querySelectorAll('.blur-cell').forEach(cell => {
+    cell.addEventListener('click', () => cell.classList.toggle('peek'));
+  });
+  let tableBlurred = false;
+  document.getElementById('toggleBlurBtn').addEventListener('click', (e) => {
+    tableBlurred = !tableBlurred;
+    document.getElementById('vocabTableWrap').classList.toggle('blurred', tableBlurred);
+    if (!tableBlurred) tbody.querySelectorAll('.blur-cell').forEach(c => c.classList.remove('peek'));
+    e.currentTarget.textContent = tableBlurred ? '🙈 הצג את כל הפירושים' : '👁️ טשטש פירושים לבדיקה עצמית';
+  });
+
+  // Match-Up Game
+  let matchRound = [], selTerm = null, selDef = null, matchedCount = 0;
+  function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+  function startMatchRound() {
+    matchRound = shuffle(VOCAB).slice(0, 5);
+    selTerm = null; selDef = null; matchedCount = 0;
+    const termsEl = document.getElementById('matchTerms');
+    const defsEl = document.getElementById('matchDefs');
+    document.getElementById('matchStatus').textContent = '0 מתוך 5 הותאמו';
+    termsEl.innerHTML = shuffle(matchRound).map(v => `<button class="match-item" data-mt="${v.id}">${v.term}</button>`).join('');
+    defsEl.innerHTML = shuffle(matchRound).map(v => `<button class="match-item" data-md="${v.id}">${v.def}</button>`).join('');
+    termsEl.querySelectorAll('[data-mt]').forEach(b => b.addEventListener('click', () => pickMatch('t', b)));
+    defsEl.querySelectorAll('[data-md]').forEach(b => b.addEventListener('click', () => pickMatch('d', b)));
+  }
+  function pickMatch(side, btn) {
+    if (btn.classList.contains('matched')) return;
+    if (side === 't') {
+      document.querySelectorAll('[data-mt]').forEach(x => x.classList.remove('selected'));
+      selTerm = btn;
+    } else {
+      document.querySelectorAll('[data-md]').forEach(x => x.classList.remove('selected'));
+      selDef = btn;
+    }
+    btn.classList.add('selected');
+    if (selTerm && selDef) {
+      const ok = selTerm.dataset.mt === selDef.dataset.md;
+      const a = selTerm, b = selDef;
+      selTerm = null; selDef = null;
+      if (ok) {
+        a.classList.remove('selected'); b.classList.remove('selected');
+        a.classList.add('matched'); b.classList.add('matched');
+        matchedCount++;
+        award(1, 'vocab', 'match_' + a.dataset.mt + '_' + matchedCount, b);
+        document.getElementById('matchStatus').textContent = matchedCount === 5 ? 'כל הכבוד! הותאמו 5 מתוך 5 🎉' : `${matchedCount} מתוך 5 הותאמו`;
+      } else {
+        miss();
+        a.classList.add('wrong'); b.classList.add('wrong');
+        setTimeout(() => { a.classList.remove('wrong', 'selected'); b.classList.remove('wrong', 'selected'); }, 450);
+      }
+    }
+  }
+  document.getElementById('newMatchRoundBtn').addEventListener('click', startMatchRound);
+
+  // ==================== 3. CHAPTER 8 & SAUL ====================
+  document.querySelectorAll('#ch8Subtabs .subtab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#ch8Subtabs .subtab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      ['story', 'takes', 'saul'].forEach(id => {
+        document.getElementById('ctab-' + id).style.display = (btn.dataset.ctab === id) ? 'block' : 'none';
+      });
+    });
+  });
+
+  function renderCh8Questions() {
+    const wrap = document.getElementById('ch8QuestionsWrap');
+    wrap.innerHTML = CH8_QS.map((q, idx) => `
+      <div class="q-card" id="card_${q.id}">
+        <span class="q-tag">${q.tag}</span>
+        <p class="q-prompt">${idx + 1}. ${q.prompt}</p>
+        <div class="opts">
+          ${q.opts.map((o, oi) => `<button class="opt-btn" data-qid="${q.id}" data-oi="${oi}">${o}</button>`).join('')}
+        </div>
+        <div class="feedback" id="fb_${q.id}"></div>
+      </div>`).join('');
+    wrap.querySelectorAll('.opt-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const q = CH8_QS.find(x => x.id === btn.dataset.qid);
+        const oi = Number(btn.dataset.oi);
+        const fb = document.getElementById('fb_' + q.id);
+        const card = document.getElementById('card_' + q.id);
+        card.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('wrong'));
+        if (oi === q.correct) {
+          btn.classList.add('correct');
+          card.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+          fb.className = 'feedback show ok';
+          fb.innerHTML = '✅ מעולה! ' + q.exp;
+          award(1, 'ch8', q.id, btn);
+        } else {
+          btn.classList.add('wrong');
+          fb.className = 'feedback show bad';
+          fb.innerHTML = '💡 נסי שוב! רמז: ' + q.exp;
+          miss();
+        }
+      });
+    });
+  }
+
+  // Takes pool (Question 4)
+  const takesPool = document.getElementById('takesPool');
+  let selectedTakes = new Set();
+  function renderTakesPool() {
+    takesPool.innerHTML = TAKES_POOL.map(t => `<button class="pick-chip ${selectedTakes.has(t.id) ? 'selected' : ''}" data-tid="${t.id}">${t.label}</button>`).join('');
+    takesPool.querySelectorAll('[data-tid]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.tid;
+        if (selectedTakes.has(id)) selectedTakes.delete(id);
+        else if (selectedTakes.size < 3) selectedTakes.add(id);
+        renderTakesPool();
+      });
+    });
+  }
+  document.getElementById('clearTakesBtn').addEventListener('click', () => {
+    selectedTakes.clear();
+    document.getElementById('takesFeedback').className = 'feedback';
+    renderTakesPool();
+  });
+  document.getElementById('checkTakesBtn').addEventListener('click', (e) => {
+    const fb = document.getElementById('takesFeedback');
+    if (selectedTakes.size < 3) {
+      fb.className = 'feedback show bad';
+      fb.textContent = 'בחרי בדיוק 3 אפשרויות קודם!';
+      return;
+    }
+    const allOk = [...selectedTakes].every(id => TAKES_POOL.find(t => t.id === id)?.ok);
+    if (allOk) {
+      fb.className = 'feedback show ok';
+      fb.innerHTML = '✅ מדויק! בבוחן צריך לכתוב 3 דברים שהמלך עלול לקחת — למשל בנים (לצבא), בנות (רוקחות/טבחות/אופות) ושדות/כרמים/צאן.';
+      award(2, 'ch8', 'takes_3_ok', e.currentTarget);
+    } else {
+      fb.className = 'feedback show bad';
+      fb.innerHTML = '❌ אחת מהבחירות לא הופיעה בנאום שמואל (רק דברים תנ״כיים: בנים, בנות, שדות, כרמים, צאן ועשירית מהיבול). נסי שוב!';
+      miss();
+    }
+  });
+
+  // Saul Traits
+  function renderTraits() {
+    const grid = document.getElementById('traitsGrid');
+    grid.innerHTML = SAUL_TRAITS.map(t => {
+      const pinned = state.pinnedTraits.includes(t.name);
+      return `
+        <div class="trait-card ${pinned ? 'pinned' : ''}">
+          <div class="trait-head">
+            <div class="trait-title">${t.name}</div>
+            <button class="pin-btn" data-pin="${t.name}">${pinned ? '⭐ שמורה' : 'סמני כשלי'}</button>
+          </div>
+          <p class="small" style="margin:0;line-height:1.5;">${t.how}</p>
+          <div class="bible-quote small" style="color:#4c1d95;">${t.verse}</div>
+          <div class="pros-cons">
+            <div><strong style="color:var(--ok);">יתרון כמלך:</strong> ${t.pro}</div>
+            <div style="margin-top:4px;"><strong style="color:var(--rose);">אתגר כמלך:</strong> ${t.con}</div>
+          </div>
+        </div>`;
+    }).join('');
+    document.getElementById('pinnedSummary').textContent = state.pinnedTraits.length
+      ? `הצמד שבחרת: ${state.pinnedTraits.join(' + ')}`
+      : 'עוד לא בחרת 2 תכונות.';
+    grid.querySelectorAll('[data-pin]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const name = btn.dataset.pin;
+        if (state.pinnedTraits.includes(name)) {
+          state.pinnedTraits = state.pinnedTraits.filter(x => x !== name);
+        } else {
+          if (state.pinnedTraits.length >= 2) state.pinnedTraits.shift();
+          state.pinnedTraits.push(name);
+          award(1, 'saul', 'pin_trait_done', e.currentTarget);
+        }
+        saveState();
+        renderTraits();
+      });
+    });
+  }
+
+  const saulSel = document.getElementById('saulTraitSelect');
+  saulSel.innerHTML = SAUL_TRAITS.map(t => `<option value="${t.name}">${t.name}</option>`).join('');
+  document.getElementById('showSaulModelBtn').addEventListener('click', () => {
+    const t = SAUL_TRAITS.find(x => x.name === saulSel.value);
+    const box = document.getElementById('saulModelBox');
+    box.innerHTML = `<strong>תשובה לדוגמה על "${t.name}":</strong><br>
+      ✅ <strong>איך זה עוזר:</strong> ${t.pro}<br>
+      ⚠️ <strong>איך זה מקשה:</strong> ${t.con}<br>
+      <span class="small muted">אפשר לצטט גם: ${t.verse}</span>`;
+    box.classList.add('show');
+    award(1, 'saul', 'saul_model_checked', box);
+  });
+
+  // ==================== 4. POWER & INFLUENCE ====================
+  function renderClassifier() {
+    const wrap = document.getElementById('classifierWrap');
+    wrap.innerHTML = CLASSIFY_ITEMS.map((item, idx) => `
+      <div class="q-card" id="cl_${item.id}">
+        <span class="q-tag">תרחיש ${idx + 1}</span>
+        <p class="q-prompt">${item.text}</p>
+        <div class="two-btns">
+          <button class="pi-choice influence" data-pi="השפעה" data-cid="${item.id}">💡 השפעה</button>
+          <button class="pi-choice power" data-pi="כוח" data-cid="${item.id}">⚡ כוח</button>
+        </div>
+        <div class="small muted" style="margin-bottom:6px;">בחרי מקור מתוך 5 המקורות:</div>
+        <div class="src-pills">
+          ${SOURCES_LIST.map(s => `<button class="src-pill" data-src="${s}" data-cid="${item.id}">${s}</button>`).join('')}
+        </div>
+        <button class="btn sm" data-check-cl="${item.id}">בדקי תשובה</button>
+        <div class="feedback" id="clfb_${item.id}"></div>
+      </div>`).join('');
+
+    const selections = {};
+    wrap.querySelectorAll('[data-pi]').forEach(b => {
+      b.addEventListener('click', () => {
+        const cid = b.dataset.cid;
+        selections[cid] = selections[cid] || {};
+        selections[cid].pi = b.dataset.pi;
+        wrap.querySelectorAll(`[data-pi][data-cid="${cid}"]`).forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+      });
+    });
+    wrap.querySelectorAll('[data-src]').forEach(b => {
+      b.addEventListener('click', () => {
+        const cid = b.dataset.cid;
+        selections[cid] = selections[cid] || {};
+        selections[cid].src = b.dataset.src;
+        wrap.querySelectorAll(`[data-src][data-cid="${cid}"]`).forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+      });
+    });
+    wrap.querySelectorAll('[data-check-cl]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const cid = btn.dataset.checkCl;
+        const item = CLASSIFY_ITEMS.find(x => x.id === cid);
+        const sel = selections[cid] || {};
+        const fb = document.getElementById('clfb_' + cid);
+        if (!sel.pi || !sel.src) {
+          fb.className = 'feedback show bad';
+          fb.textContent = 'בחרי גם כוח/השפעה וגם מקור אחד!';
+          return;
+        }
+        const ok = sel.pi === item.pi && sel.src === item.src;
+        if (ok) {
+          fb.className = 'feedback show ok';
+          fb.innerHTML = `✅ בול! <strong>${item.pi}</strong> · <strong>${item.src}</strong> — ${item.exp}`;
+          award(2, 'power', cid, btn);
+        } else {
+          fb.className = 'feedback show bad';
+          const piHint = sel.pi === item.pi ? 'סוג הפעולה נכון ✓' : `שימי לב: כאן זו דווקא <strong>${item.pi}</strong>`;
+          const srcHint = sel.src === item.src ? 'המקור נכון ✓' : `המקור המתאים הוא <strong>${item.src}</strong>`;
+          fb.innerHTML = `💡 כמעט! ${piHint} · ${srcHint}. ${item.exp}`;
+          miss();
+        }
+      });
+    });
+  }
+
+  // Q2 Builder
+  const q2Sel = document.getElementById('q2SourceSelect');
+  q2Sel.innerHTML = SOURCES_LIST.map(s => `<option value="${s}">${s}</option>`).join('');
+  function updateQ2Builder() {
+    const src = q2Sel.value;
+    const data = Q2_SAMUEL[src];
+    document.getElementById('q2BuilderGuide').innerHTML = `
+      <strong>סוג:</strong> ${data.kind}<br>
+      <strong>איך להסביר:</strong> ${data.guide}`;
+    document.getElementById('q2ModelBox').innerHTML = data.model;
+    document.getElementById('q2ModelBox').classList.remove('show');
+  }
+  q2Sel.addEventListener('change', updateQ2Builder);
+  updateQ2Builder();
+
+  // ==================== 5. QUICK STAR MIX (ARCADE) ====================
+  function buildArcadePool() {
+    const pool = [];
+    // Vocab Qs
+    VOCAB.slice(0, 6).forEach(v => {
+      const wrongs = shuffle(VOCAB.filter(x => x.id !== v.id)).slice(0, 3).map(x => x.def);
+      const opts = shuffle([v.def, ...wrongs]);
+      pool.push({
+        id: 'a_' + v.id, tag: 'אוצר מילים', tagClass: 'vocab', topic: 'vocab',
+        prompt: `מה הפירוש של "${v.term}"?`,
+        opts, correct: opts.indexOf(v.def), exp: `${v.term} — ${v.def}`
+      });
+    });
+    // Ch 8 Qs
+    CH8_QS.forEach(q => pool.push({ ...q, id: 'a_' + q.id, tagClass: '', topic: 'ch8' }));
+    // Power vs Influence Qs
+    CLASSIFY_ITEMS.slice(0, 4).forEach(c => {
+      const opts = shuffle(SOURCES_LIST);
+      pool.push({
+        id: 'a_' + c.id, tag: 'מקורות כוח והשפעה', tagClass: c.pi === 'כוח' ? 'power' : 'influence', topic: 'power',
+        prompt: `איזה מקור בא לידי ביטוי? "${c.text}"`,
+        opts, correct: opts.indexOf(c.src), exp: `${c.pi} · ${c.src} — ${c.exp}`
+      });
+    });
+    // Saul & Bonus
+    pool.push({
+      id: 'a_saul1', tag: 'תכונות שאול', tagClass: 'traits', topic: 'saul',
+      prompt: 'מה מוכיחה העובדה ששאול התחבא בין הכלים במצפה?',
+      opts: ['שהוא היה ביישן ומעט חסר ביטחון ("נחבא אל הכלים")', 'שהוא רצה להכריז מלחמה על שמואל', 'שהוא חלם להפוך לסוחר בגדים', 'שהוא שונא את שבט בנימין'],
+      correct: 0, exp: 'התחבאותו בין הכלים מראה ביישנות, צניעות וחוסר ביטחון.'
+    });
+    pool.push({
+      id: 'a_bonus1', tag: 'בונוס · פרקים י׳–י״א', tagClass: 'traits', topic: 'saul',
+      prompt: 'למה שאול הומלך שלוש פעמים (בחשאיות, במצפה ובגלגל)?',
+      opts: ['כדי שהעם יקבל את מלכותו בהדרגה ובהסכמה מלאה', 'כי שמואל שכח למשוח אותו בפעם הראשונה', 'כי נחש מלך עמון דרש זאת', 'כי שאול ביקש מסיבת הכתרה גדולה'],
+      correct: 0, exp: 'שלוש ההמלכות חיזקו את הלגיטימציה של שאול והביאו להסכמה מלאה של העם.'
+    });
+    return shuffle(pool).slice(0, 10);
+  }
+
+  let arcadeQs = [], arcadeIdx = 0, arcadeRight = 0;
+  function startArcade() {
+    arcadeQs = buildArcadePool();
+    arcadeIdx = 0;
+    arcadeRight = 0;
+    renderArcadeQuestion();
+  }
+  function renderArcadeQuestion() {
+    const stage = document.getElementById('arcadeStage');
+    const fill = document.getElementById('arcadeFill');
+    fill.style.width = `${(arcadeIdx / arcadeQs.length) * 100}%`;
+    if (arcadeIdx >= arcadeQs.length) {
+      award(5, 'ch8', 'arcade_round_' + Date.now().toString().slice(0, 8), stage);
+      stage.innerHTML = `
+        <div style="text-align:center;padding:24px 10px;">
+          <div style="font-size:52px;margin-bottom:8px;">🎉⭐🏅</div>
+          <h3 style="margin:0 0 6px;font-size:22px;">כל הכבוד סול! סיימת מיקס של 10 שאלות!</h3>
+          <p class="muted" style="margin:0 0 14px;">קיבלת בונוס <strong>+5 ⭐</strong>! ענית נכון מניסיון ראשון על ${arcadeRight} מתוך ${arcadeQs.length}.</p>
+          <button class="btn gold" id="playAgainArcadeBtn">🎲 שחקי עוד מיקס חדש</button>
+        </div>`;
+      document.getElementById('playAgainArcadeBtn').addEventListener('click', startArcade);
+      return;
+    }
+    const q = arcadeQs[arcadeIdx];
+    stage.innerHTML = `
+      <div class="q-card" style="margin:0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span class="q-tag ${q.tagClass}">${q.tag}</span>
+          <span class="small muted" style="font-weight:700;">שאלה ${arcadeIdx + 1} מתוך ${arcadeQs.length}</span>
+        </div>
+        <p class="q-prompt">${q.prompt}</p>
+        <div class="opts">
+          ${q.opts.map((o, i) => `<button class="opt-btn" data-ai="${i}">${o}</button>`).join('')}
+        </div>
+        <div class="feedback" id="arcadeFb"></div>
+        <div style="margin-top:12px;display:flex;justify-content:flex-end;">
+          <button class="btn plum sm" id="arcadeNextBtn" style="display:none;">לשאלה הבאה ◀</button>
+        </div>
+      </div>`;
+
+    let missedThis = false;
+    stage.querySelectorAll('[data-ai]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const i = Number(btn.dataset.ai);
+        const fb = document.getElementById('arcadeFb');
+        if (i === q.correct) {
+          btn.classList.add('correct');
+          stage.querySelectorAll('[data-ai]').forEach(b => b.disabled = true);
+          fb.className = 'feedback show ok';
+          fb.innerHTML = '✅ נכון מאוד! ' + q.exp;
+          if (!missedThis) arcadeRight++;
+          award(1, q.topic, null, btn);
+          document.getElementById('arcadeNextBtn').style.display = 'inline-flex';
+        } else {
+          missedThis = true;
+          btn.classList.add('wrong');
+          fb.className = 'feedback show bad';
+          fb.innerHTML = 'כמעט! נסי אפשרות אחרת 🙂';
+          miss();
+        }
+      });
+    });
+    document.getElementById('arcadeNextBtn').addEventListener('click', () => {
+      arcadeIdx++;
+      renderArcadeQuestion();
+    });
+  }
+  document.getElementById('restartArcadeBtn').addEventListener('click', startArcade);
+
+  // ==================== INIT ====================
+  renderHud();
+  renderClipTabs();
+  loadClip(false);
+  renderVocabCards();
+  startMatchRound();
+  renderCh8Questions();
+  renderTakesPool();
+  renderTraits();
+  renderClassifier();
+  startArcade();
+})();
+</script>
+</body>
+</html>
+
